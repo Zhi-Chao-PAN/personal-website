@@ -48,6 +48,14 @@ export function pagePath(locale: Locale, slug?: string) {
   if (slug) return `${locale === "zh" ? "/zh" : ""}/projects/${slug}`;
   return locale === "zh" ? "/zh" : "/";
 }
+export function hasWalkthrough(slug: string) {
+  return [
+    "launchlens-ai",
+    "llm-evaluation-playbook",
+    "ai-cli-orchestrator",
+    "autoresearch-evidence-pack",
+  ].includes(slug);
+}
 export function projectBySlug(slug: string) {
   return portfolio.find((p) => p.slug === slug);
 }

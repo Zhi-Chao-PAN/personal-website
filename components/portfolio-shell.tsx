@@ -48,7 +48,9 @@ export function PortfolioHeader({
           <span className="wordmark-caption">PERSONAL LAB</span>
         </Link>
         <nav aria-label={locale === "en" ? "Main navigation" : "主导航"}>
-          <Link href={`${home}#work`}>{t.work}</Link>
+          <Link href={`${home}#projects`}>
+            {locale === "en" ? "Projects" : "项目"}
+          </Link>
           <Link href={`${home}#about`}>{t.about}</Link>
           <a
             href={pagePath(locale === "en" ? "zh" : "en", slug)}

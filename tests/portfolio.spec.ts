@@ -29,7 +29,7 @@ for (const locale of ["en", "zh"] as const) {
     await page.goto(home);
     await expect(page.locator("h1")).toContainText("ZhiChao");
     await expect(page.locator("#work")).toBeVisible();
-    await expect(page.locator(".index-row")).toHaveCount(11);
+    await expect(page.locator(".index-row")).toHaveCount(data.projects.length);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

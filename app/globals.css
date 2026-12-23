@@ -80,11 +80,8 @@ svg {
 }
 .eyebrow,
 .small-note,
-.hero-location,
-.hero-edition,
 .art-topline,
 .feature-number,
-.index-number,
 .footer-bottom,
 .case-review-date,
 .decision-number {
@@ -155,17 +152,13 @@ svg {
   padding-left: 26px;
 }
 .hero {
-  padding-top: 46px;
-  padding-bottom: 88px;
-}
-.hero-intro {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  padding-block: clamp(48px, 6vw, 92px);
   border-top: 1px solid var(--line);
-  padding-top: 24px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.97fr);
+  gap: clamp(32px, 6vw, 84px);
 }
-.live-dot,
 .availability i {
   display: inline-block;
   width: 6px;
@@ -174,39 +167,21 @@ svg {
   background: var(--accent);
   margin-right: 9px;
 }
-.hero-location {
-  color: var(--muted);
-  font-size: 10px;
-}
 .hero-name {
-  font-size: clamp(86px, 15.3vw, 224px);
+  font-size: min(7.1vw, 102px);
   font-weight: 600;
-  letter-spacing: -0.075em;
-  line-height: 0.9;
-  margin: 62px 0 58px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.23em;
+  letter-spacing: -0.06em;
+  word-spacing: 0.03em;
+  line-height: 1;
+  margin-bottom: 32px;
 }
 .hero-name > span {
   color: var(--accent);
 }
-.hero-name > span > .brand-dot {
-  color: var(--fg);
-}
-.hero-bottom {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 60px;
-  align-items: end;
-}
 .hero-statement h2 {
-  font-size: clamp(27px, 3.3vw, 47px);
+  font-size: clamp(27px, 2.8vw, 42px);
   letter-spacing: -0.035em;
-  line-height: 1.15;
-}
-.hero-statement h2 > span {
-  color: var(--muted);
+  line-height: 1.2;
 }
 .hero-statement p {
   max-width: 540px;
@@ -249,24 +224,6 @@ svg {
 }
 .button-quiet:hover {
   color: var(--accent);
-}
-.hero-aside {
-  border-left: 1px solid var(--line);
-  padding-left: 32px;
-  padding-bottom: 4px;
-  margin-left: auto;
-}
-.hero-aside p {
-  white-space: pre-line;
-  font-size: 13px;
-  line-height: 1.9;
-  margin-top: 18px;
-}
-.hero-edition {
-  display: block;
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: 10px;
 }
 .section {
   padding-block: 80px;
@@ -532,39 +489,31 @@ svg {
 }
 .index-row {
   display: grid;
-  grid-template-columns: 35px 1fr 200px 30px;
+  grid-template-columns: minmax(0, 1fr) 215px 30px;
   align-items: center;
   gap: 24px;
-  padding: 27px 0;
-  border-bottom: 1px solid var(--line);
-  transition:
-    padding 0.2s,
-    background 0.2s;
 }
-.index-row:hover {
-  background: #101a13;
-  padding-inline: 12px;
-}
-.index-number {
-  color: var(--muted);
+.index-row:hover h3 {
+  color: var(--accent);
 }
 .index-row h3 {
-  font-size: 21px;
+  overflow-wrap: anywhere;
+  font-size: 24px;
   letter-spacing: -0.025em;
 }
 .index-row p {
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 9px;
-  max-width: 580px;
+  max-width: 70ch;
   line-height: 1.6;
 }
 .index-type {
-  font-size: 11px;
+  font-size: 14px;
   color: #bac6bc;
 }
 .index-type small {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -928,17 +877,15 @@ svg {
   border-color: var(--accent);
   color: var(--accent);
 }
-@media (min-width: 1600px) {
-  .hero-name {
-    font-size: 218px;
-  }
-}
 @media (max-width: 1000px) {
-  .hero-name {
-    font-size: 15.2vw;
+  .hero {
+    gap: 28px;
   }
-  .hero-aside {
-    padding-left: 24px;
+  .hero-actions {
+    gap: 6px;
+  }
+  .hero-actions .button {
+    padding-inline: 12px;
   }
   .featured-work {
     gap: 28px;
@@ -965,7 +912,7 @@ svg {
     gap: 36px;
   }
   .index-row {
-    grid-template-columns: 25px 1fr 155px 20px;
+    grid-template-columns: minmax(0, 1fr) 155px 20px;
     gap: 17px;
   }
   .about-grid {
@@ -981,49 +928,31 @@ svg {
     padding-inline: 24px;
   }
   .site-header {
-    min-height: 82px;
+    gap: 8px;
+    min-height: 72px;
   }
   .wordmark-caption {
     display: none;
   }
   .site-header nav {
-    gap: 22px;
-    font-size: 12px;
+    gap: clamp(12px, 4vw, 22px);
+    font-size: 14px;
   }
   .language-link {
     padding-left: 18px;
   }
   .hero {
-    padding-top: 24px;
-    padding-bottom: 60px;
-  }
-  .hero-intro {
-    padding-top: 20px;
-  }
-  .hero-intro .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.035em;
-  }
-  .hero-location {
-    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 32px 48px;
   }
   .hero-name {
-    display: block;
-    font-size: 22.7vw;
-    line-height: 0.91;
-    margin-block: 46px 36px;
-    letter-spacing: -0.07em;
-  }
-  .hero-name > span {
-    display: block;
-    margin-left: 20vw;
-  }
-  .hero-bottom {
-    display: block;
+    font-size: 14.5vw;
+    margin-bottom: 20px;
   }
   .hero-statement h2 {
-    font-size: 29px;
-    line-height: 1.15;
+    font-size: clamp(24px, 6.9vw, 29px);
+    line-height: 1.25;
   }
   .hero-statement p {
     font-size: 14px;
@@ -1039,9 +968,6 @@ svg {
     padding: 13px 17px;
     font-size: 12px;
     gap: 20px;
-  }
-  .hero-aside {
-    display: none;
   }
   .section {
     padding-block: 52px;
@@ -1145,39 +1071,29 @@ svg {
     font-size: 10px;
   }
   .index-row {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 12px;
-    padding-block: 23px;
-  }
-  .index-row:hover {
-    padding-inline: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
   }
   .index-row h3 {
-    font-size: 19px;
-    line-height: 1.3;
+    font-size: 22px;
   }
   .index-row p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.75;
   }
   .index-type {
-    grid-area: 2 / 2;
+    grid-area: 2 / 1;
   }
   .index-topic {
     display: none;
   }
   .index-type small {
     margin-top: 0;
-    font-size: 11px;
-  }
-  .index-number {
-    align-self: start;
-    margin-top: 4px;
-    font-size: 10px;
   }
   .index-arrow {
-    grid-area: 1 / 3;
+    grid-area: 1 / 2;
     font-size: 20px;
+    align-self: start;
   }
   .index-footnote {
     font-size: 11px;
@@ -1288,9 +1204,12 @@ svg {
     position: static;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 12px 20px;
+    gap: 0 20px;
     padding: 0 0 28px;
-    font-size: 11px;
+    font-size: 14px;
+  }
+  .case-nav > a {
+    padding-block: 11px;
   }
   .case-nav > .eyebrow {
     width: 100%;
@@ -1358,6 +1277,22 @@ svg {
   }
   .case-main {
     padding-bottom: 50px;
+  }
+}
+@media (max-width: 385px) {
+  .hero-actions .button {
+    padding-inline: 7px;
+  }
+  .hero-actions {
+    gap: 3px;
+  }
+}
+@media (max-width: 335px) {
+  .hero-actions .button-quiet {
+    display: none;
+  }
+  .hero-actions .button {
+    padding-inline: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

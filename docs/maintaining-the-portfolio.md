@@ -10,12 +10,20 @@ Write both languages together. Describe actual ownership, tradeoffs and verifica
 
 Use `data/public-examples.json` for local-example source references, labels and bounded scoring explanations. The examples do not call a model service. The AutoResearch walkthrough additionally reads `data/autoresearch-fresh-dev-agent-01-state.json`, an exact archived r2 fixture; keep its bytes pinned by SHA-256 and label English hypothesis text as a translation.
 
+## Homepage behavior
+
+The homepage renders all cases in catalog order. It sends the index a localized summary, public status and link destinations. For public repositories it also includes searchable tags, the first decision and first limitation. Choose those two entries with the preview in mind. Search matches every whitespace-separated term across the title, summary, topic and available tags. Filters count matches within that search. No search text is persisted or sent to a service. Without JavaScript, links and native decision disclosures remain usable.
+
+Keep `hasWalkthrough` in `lib/portfolio.ts` in sync with `PortfolioExample`. The shared revenue calculation in `lib/mrr.ts` uses the Playbook cohorts and compares unrounded differences. The homepage slider covers twice the allowed deviation on each side. Only a bounded integer `estimate` on the Playbook URL initializes its judging view. A missing or malformed value leaves the task view in place.
+
+Instrument Sans and Geist Mono are served from pinned Fontsource packages. Builds no longer fetch fonts from Google. Keep the corresponding OFL notices in `public/` aligned with the packages when updating them.
+
 ## Refresh and validate
 
 1. Update the catalog and `docs/content-evidence.md` with the reviewed source and date. Set the catalog date only when publishing a content update.
 2. `npm run refresh:metadata` optionally updates `data/github-metadata.json`. It fetches only curated public repositories, preserves the old snapshot on failure and never changes editorial text or visibility. Repository timestamps do not claim live feature testing.
 3. Run `npm run generate:og` after copy changes, then inspect generated English and Chinese PNGs. This script uses Sharp and the Noto Sans CJK SC system font (install `fonts-noto-cjk` on Linux). Sharing images are checked in so production does not fetch fonts or regenerate claims.
-4. Run `npm run lint`, `npm run test:content`, `npm run build`, and `npm run test:e2e`. Install a Chromium runtime with `npx playwright install --with-deps chromium` when needed. Builds consume checked-in content and images; there is no network data refresh in prebuild.
+4. Run `npm run lint`, `npm run test:content`, `npm run build`, and `npm run test:e2e`. Install a Chromium runtime with `npx playwright install --with-deps chromium` when needed. Builds consume checked-in content and images. Set `PORTFOLIO_QA_DIR` for a custom test output directory or `PLAYWRIGHT_CHROMIUM_EXECUTABLE` for an existing compatible Chromium binary. The test server listens on 127.0.0.1.
 5. Review desktop/mobile layouts, keyboard navigation, both language paths, no-JavaScript fallback, example states and links. Run the mobile Lighthouse script against a production build for the homepage and flagship cases.
 
 ## GitHub and release

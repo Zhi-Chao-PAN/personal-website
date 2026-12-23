@@ -10,7 +10,11 @@ A bilingual portfolio about product-led, AI-assisted engineering: building usefu
 - **LLM Evaluation Playbook:** task specifications, rubric methods and numerical checks.
 - **AI CLI Orchestrator:** explicit routing, bounded execution and reviewable outcomes.
 
-The site includes 14 cases, including one public application-evidence case and public overviews of four private projects. The three flagship walkthroughs use public examples and fixed data; viewing them requires no account or paid model call.
+Try the homepage revenue estimate. Drag the marker or press the arrow keys to cross the ±2% boundary, then open the full Playbook example with the same answer. The figures are synthetic.
+
+The project index includes 14 cases. Search by method or project name, filter for interactive examples, source code, studies or product links, and expand a technical decision to see its tradeoff, verification and limits. All four walkthroughs run locally in the browser. Some external products require an invitation.
+
+The site also includes the existing public overviews of four private projects. Those entries offer no source or private materials.
 
 ## Development
 

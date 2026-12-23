@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
+import { useHydrated } from "./use-hydrated";
+import { checkMrr, mrrReference } from "@/lib/mrr";
 import examples from "@/data/public-examples.json";
 import archivedAutoResearchState from "@/data/autoresearch-fresh-dev-agent-01-state.json";
 import styles from "./portfolio-examples.module.css";
@@ -194,22 +196,22 @@ const playbookViews = [
 ];
 
 function PlaybookExample({ locale }: { locale: Locale }) {
-  const [view, setView] = useState("task");
-  const [answer, setAnswer] = useState(
-    String(examples.playbook.demoAnswers[0]),
-  );
   const inputId = useId();
   const data = examples.playbook;
-  const base = data.cohorts.reduce((sum, cohort) => sum + cohort.mrr, 0);
-  const churn = data.cohorts.reduce(
-    (sum, cohort) => sum + cohort.mrr * cohort.churn,
-    0,
-  );
-  const expansion = data.cohorts.reduce(
-    (sum, cohort) => sum + cohort.mrr * cohort.expansion,
-    0,
-  );
-  const expected = base - churn + expansion;
+  const { base, churn, expansion, expected, allowedDifference } =
+    mrrReference(data);
+  const estimate = useHydrated()
+    ? new URLSearchParams(window.location.search).get("estimate")
+    : null;
+  const fromGauge =
+    estimate !== null &&
+    /^\d{1,8}$/.test(estimate) &&
+    Math.abs(Number(estimate) - expected) <= 2 * allowedDifference;
+  const [selectedView, setView] = useState<string>();
+  const [editedAnswer, setAnswer] = useState<string>();
+  const view = selectedView ?? (fromGauge ? "judging" : "task");
+  const answer =
+    editedAnswer ?? (fromGauge ? estimate : String(data.demoAnswers[0]));
   const sensitivity =
     base -
     churn +
@@ -223,9 +225,9 @@ function PlaybookExample({ locale }: { locale: Locale }) {
     answer.trim() !== "" &&
     Number.isFinite(numericAnswer) &&
     numericAnswer >= 0;
-  const difference = Math.abs(numericAnswer - expected);
-  const allowedDifference = expected * data.relativeTolerance;
-  const passes = valid && difference <= allowedDifference;
+  const check = checkMrr(numericAnswer, expected, allowedDifference);
+  const difference = check.difference;
+  const passes = valid && check.passes;
   const drivers = [...data.cohorts]
     .sort((a, b) => b.mrr * b.churn - a.mrr * a.churn)
     .slice(0, 2);

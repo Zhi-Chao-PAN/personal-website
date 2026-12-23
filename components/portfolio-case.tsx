@@ -4,6 +4,7 @@ import { PortfolioArt } from "./portfolio-art";
 import { PortfolioExample } from "./portfolio-examples";
 import {
   pagePath,
+  hasWalkthrough,
   projectBySlug,
   ui,
   type PortfolioProject,
@@ -21,7 +22,7 @@ export function PortfolioCase({
     t = ui[locale],
     zh = locale === "zh";
   const flagship = project.tier === "flagship";
-  const hasExample = flagship || project.slug === "autoresearch-evidence-pack";
+  const hasExample = hasWalkthrough(project.slug);
   const exampleLabel =
     project.slug === "autoresearch-evidence-pack"
       ? zh
@@ -37,7 +38,7 @@ export function PortfolioCase({
       <main id="main" className="case-main wrap">
         <Link
           className="case-back"
-          href={`${pagePath(locale)}#${flagship ? "work" : "projects"}`}
+          href={`${pagePath(locale)}#projects`}
         >
           ← {t.back}
         </Link>
@@ -85,13 +86,14 @@ export function PortfolioCase({
           </div>
         )}
         <div className="case-body">
-          <aside className="case-nav">
+          <nav className="case-nav" aria-label={zh ? "案例目录" : "In this case"}>
             <span className="eyebrow">{zh ? "案例目录" : "IN THIS CASE"}</span>
             {[
               ["problem", t.problem],
               ["role", t.role],
               ["decisions", t.decisions],
               ...(hasExample ? [["example", exampleLabel]] : []),
+              ["outcome", t.outcome],
               ["evidence", t.evidence],
               ["limits", t.limits],
             ].map(([id, label]) => (
@@ -104,7 +106,7 @@ export function PortfolioCase({
               <br />
               {project.verifiedAt}
             </span>
-          </aside>
+          </nav>
           <article className="case-article">
             <section id="problem" className="case-section">
               <span className="eyebrow">
@@ -164,7 +166,7 @@ export function PortfolioCase({
                 <PortfolioExample slug={project.slug} locale={locale} />
               </section>
             )}
-            <section className="case-section">
+            <section className="case-section" id="outcome">
               <h2>{t.outcome}</h2>
               <p className="outcome-text">{copy.outcome}</p>
             </section>

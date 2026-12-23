@@ -1,8 +1,12 @@
-import Link from "next/link";
+import { PortfolioGauge } from "./portfolio-gauge";
+import { PortfolioIndex } from "./portfolio-index";
+import { mrrReference } from "@/lib/mrr";
+import examples from "@/data/public-examples.json";
 import { PortfolioHeader, PortfolioFooter } from "./portfolio-shell";
 import { PortfolioFeatured } from "./portfolio-featured";
 import {
   portfolio,
+  hasWalkthrough,
   stats,
   updatedAt,
   pagePath,
@@ -13,73 +17,50 @@ import {
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   const flagship = portfolio.filter((p) => p.tier === "flagship");
-  const other = portfolio.filter((p) => p.tier !== "flagship");
+  const { expected, allowedDifference } = mrrReference(examples.playbook);
   return (
     <div id="top">
       <PortfolioHeader locale={locale} />
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-title">
-          <div className="hero-intro">
-            <span className="eyebrow">
-              <i className="live-dot" aria-hidden="true" />
+          <div className="hero-statement">
+            <h1 id="hero-title" className="hero-name">
+              ZhiChao <span>Pan.</span>
+            </h1>
+            <h2>
+              {zh ? (
+                <>
+                  我做 AI 产品，
+                  <br />
+                  也设计检验它们的方法。
+                </>
+              ) : (
+                "I build AI products and design ways to test them."
+              )}
+            </h2>
+            <p>
               {zh
-                ? "应用 AI · 评测 · 产品交付"
-                : "APPLIED AI · EVALUATION · PRODUCT DELIVERY"}
-            </span>
-            <span className="hero-location">
-              {zh
-                ? "中国，扬州 / 面向更广阔的问题"
-                : "YANGZHOU, CN / LOOKING OUTWARD"}
-            </span>
-          </div>
-          <h1 id="hero-title" className="hero-name">
-            ZhiChao
-            <span>
-              Pan<span className="brand-dot">.</span>
-            </span>
-          </h1>
-          <div className="hero-bottom">
-            <div className="hero-statement">
-              <h2>
-                {zh ? (
-                  <>
-                    把想法做成产品，
-                    <br />
-                    <span>把判断落到证据。</span>
-                  </>
-                ) : (
-                  <>
-                    Useful AI products.
-                    <br />
-                    <span>Judgment you can follow.</span>
-                  </>
-                )}
-              </h2>
-              <p>
-                {zh
-                  ? "我是潘志超。我主导需求与方案取舍，组织 AI 辅助实现，再通过评测、检查和迭代把工作落到实处。"
-                  : "I’m ZhiChao. I lead product decisions, organize AI-assisted implementation, and use evaluation and review to turn ideas into work people can inspect."}
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#work">
-                  {zh ? "看代表作" : "Explore selected work"}{" "}
-                  <span aria-hidden="true">↘</span>
-                </a>
-                <a className="button button-quiet" href={githubUrl}>
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-            <div className="hero-aside">
-              <span className="eyebrow">{zh ? "目前" : "CURRENTLY"}</span>
-              <p>
-                {zh
-                  ? "计算机专业在读\n准备 AI / 计算机硕士申请\n欢迎工程与产品机会"
-                  : "Computer Science student\nPreparing for AI / computing graduate study\nOpen to engineering & product opportunities"}
-              </p>
-              <span className="hero-edition">PORTFOLIO / 2026.09</span>
+                ? "我是潘志超，计算机专业在读。我负责梳理需求、选择方案，借助 AI 实现，再用可复查的样例检验结果。"
+                : "I’m a computer science student in Yangzhou. I define the problem, use AI to help implement a solution, and build examples you can check for yourself."}
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">
+                {zh ? "看代表作" : "Selected work"}
+              </a>
+              <a className="button button-secondary" href="#projects">
+                {zh ? "浏览全部项目" : "Browse projects"}
+              </a>
+              <a className="button button-quiet" href={githubUrl}>
+                GitHub ↗
+              </a>
             </div>
           </div>
+          <PortfolioGauge
+            locale={locale}
+            expected={expected}
+            allowedDifference={allowedDifference}
+            href={pagePath(locale, "llm-evaluation-playbook")}
+          />
         </section>
         <section
           className="section wrap"
@@ -87,9 +68,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           aria-labelledby="work-title"
         >
           <div className="section-meta">
-            <span className="eyebrow">
-              01 / {zh ? "精选作品" : "SELECTED WORK"}
-            </span>
+            <span className="eyebrow">{zh ? "精选作品" : "Selected work"}</span>
             <span className="small-note">2026</span>
           </div>
           <div className="section-heading">
@@ -130,9 +109,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           aria-labelledby="projects-title"
         >
           <div className="section-meta">
-            <span className="eyebrow">
-              02 / {zh ? "继续探索" : "FURTHER EXPLORATIONS"}
-            </span>
+            <span className="eyebrow">{zh ? "项目目录" : "Project index"}</span>
             <span className="small-note">
               {stats.cases} {zh ? "篇案例" : "cases"} ·{" "}
               {stats.publicRepositories}{" "}
@@ -141,62 +118,38 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           </div>
           <div className="section-heading">
             <h2 id="projects-title">
-              {zh ? (
-                "同一种好奇，\n不同的问题。"
-              ) : (
-                <>
-                  The same curiosity.
-                  <br />
-                  <span>Different problems.</span>
-                </>
-              )}
+              {zh ? "探索全部项目" : "Explore all projects"}
             </h2>
             <p>
               {zh
-                ? "评测工作台、金融文档、可靠性研究，以及更早的产品实践。"
-                : "Evaluation workspaces, financial documents, reliability studies, and earlier product explorations."}
+                ? "从一项技术取舍开始，查看验证方法与限制。交互样例在本地浏览器中运行，无需模型账号。"
+                : "Inspect a decision, see how it was checked and where it falls short. Interactive examples run here without a model account."}
             </p>
           </div>
-          <div className="project-index">
-            {other.map((p, i) => (
-              <Link
-                key={p.slug}
-                href={pagePath(locale, p.slug)}
-                className={`index-row ${p.tier === "selected" ? "index-selected" : ""}`}
-              >
-                <span className="index-number">
-                  {String(i + 4).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{p.name}</h3>
-                  <p>{p.content[locale].summary}</p>
-                </div>
-                <span className="index-type">
-                  <span className="index-topic">{p.content[locale].eyebrow}</span>
-                  <small>
-                    {p.repoUrl
-                      ? zh
-                        ? "公开源码"
-                        : "Public source"
-                      : p.kind === "private"
-                        ? zh
-                          ? "私有项目简述"
-                          : "Private project overview"
-                      : zh
-                        ? "公开证据附件"
-                        : "Public evidence package"}
-                  </small>
-                </span>
-                <span className="index-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </Link>
-            ))}
-          </div>
+          <PortfolioIndex
+            locale={locale}
+            entries={portfolio.map((p) => {
+              const copy = p.content[locale];
+              return {
+                name: p.name,
+                slug: p.slug,
+                kind: p.kind,
+                href: pagePath(locale, p.slug),
+                summary: copy.summary,
+                eyebrow: copy.eyebrow,
+                source: Boolean(p.repoUrl),
+                walkthrough: hasWalkthrough(p.slug),
+                productLink: Boolean(p.demoUrl),
+                tags: p.repoUrl ? p.tags : [],
+                decision: p.repoUrl ? copy.decisions[0] : undefined,
+                limit: p.repoUrl ? copy.limits[0] : undefined,
+              };
+            })}
+          />
           <p className="index-footnote">
             {zh
-              ? `${stats.demoLinks} 个演示入口可访问；案例会分别说明示例数据、真实功能和验证范围。`
-              : `${stats.demoLinks} accessible demo entry points. Each case distinguishes example data, product functionality, and the scope of validation.`}
+              ? "外部产品可能需要受邀登录。请在案例中核对各自的访问要求。"
+              : "Some linked products require an invitation. Check the case for access details."}
           </p>
         </section>
         <section
@@ -205,9 +158,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
           aria-labelledby="about-title"
         >
           <div className="section-meta">
-            <span className="eyebrow">
-              03 / {zh ? "背景与进展" : "ABOUT & CURRENT"}
-            </span>
+            <span className="eyebrow">{zh ? "背景与进展" : "About"}</span>
             <span className="small-note">
               {zh ? "更新于" : "UPDATED"} {updatedAt}
             </span>
