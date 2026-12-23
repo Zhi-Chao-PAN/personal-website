@@ -172,7 +172,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
                   <p>{p.content[locale].summary}</p>
                 </div>
                 <span className="index-type">
-                  {p.content[locale].eyebrow}
+                  <span className="index-topic">{p.content[locale].eyebrow}</span>
                   <small>
                     {p.repoUrl
                       ? zh

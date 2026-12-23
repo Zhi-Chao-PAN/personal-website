@@ -45,6 +45,18 @@ for (const locale of ["en", "zh"] as const) {
     );
     expect(errors).toEqual([]);
   });
+  test(`${locale}: project index shows source availability`, async ({ page }) => {
+    await page.goto(home);
+    const catalog = page.locator("#projects");
+    for (const [project, status] of [
+      ["Model Eval Studio", locale === "en" ? "Public source" : "公开源码"],
+      ["AI Life Progress Coach", locale === "en" ? "Private project overview" : "私有项目简述"],
+    ]) {
+      const link = catalog.getByRole("link", { name: new RegExp(project) });
+      await expect(link.getByText(status, { exact: true })).toBeVisible();
+      await expect(link).toHaveAccessibleName(new RegExp(status));
+    }
+  });
   test(`${locale}: samples expose truthful, interactive outcomes`, async ({
     page,
   }) => {
