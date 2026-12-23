@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Instrument_Sans, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import {
   contactEmail,
   githubUrl,
@@ -9,17 +10,6 @@ import {
 } from "@/lib/portfolio";
 import "@/app/globals.css";
 
-const sans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export function PortfolioDocument({
   children,
   locale,
@@ -28,10 +18,7 @@ export function PortfolioDocument({
   locale: Locale;
 }) {
   return (
-    <html
-      lang={locale === "zh" ? "zh-CN" : "en"}
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang={locale === "zh" ? "zh-CN" : "en"}>
       <body>{children}</body>
     </html>
   );
