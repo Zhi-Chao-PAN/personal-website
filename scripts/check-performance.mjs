@@ -60,6 +60,7 @@ function summaryMarkdown(summary) {
   const lines = [
     '# Mobile Lighthouse results', '',
     `Base URL: ${summary.baseUrl}`, `Started: ${summary.startedAt}`, `Finished: ${summary.finishedAt}`,
+    `Platform: ${summary.platform} / ${summary.architecture}`,
     'Method: three sequential runs per page, a fresh headless Chrome profile for every run, Lighthouse default mobile emulation and simulated throttling.',
     `Required median scores: performance ${targets.performance}, accessibility ${targets.accessibility}, SEO ${targets.seo}.`,
     `Result: ${summary.passed ? 'PASS' : 'FAIL'}. A missing score or run error prevents a pass.`, '',
@@ -88,12 +89,12 @@ async function withDeadline(promise) {
 
 async function main() {
   if (process.argv.includes('--help')) {
-    console.log('Usage: CHROME_PATH=/path/to/linux/chrome [BASE_URL=http://127.0.0.1:3007] node scripts/check-performance.mjs\nRuns 4 pages × 3 mobile audits. Reports: ../qa/lighthouse/<timestamp>/. Thresholds: performance 90, accessibility 95, SEO 95.');
+    console.log('Usage: CHROME_PATH=/path/to/chrome [BASE_URL=http://127.0.0.1:3007] node scripts/check-performance.mjs\nRuns 4 pages × 3 mobile audits. Reports: PORTFOLIO_QA_DIR/lighthouse/<timestamp>/ (default ../qa/). Thresholds: performance 90, accessibility 95, SEO 95.');
     return;
   }
   if (process.argv.length > 2) throw new Error('Unexpected arguments. Use --help for the environment-based interface.');
-  if (process.platform !== 'linux') throw new Error('Run this script on Linux with a Linux Chrome binary.');
-  if (!process.env.CHROME_PATH) throw new Error('Set CHROME_PATH to the intended Linux Chrome executable.');
+  if (!['linux', 'darwin'].includes(process.platform)) throw new Error('Select a local Chrome executable on macOS or Linux.');
+  if (!process.env.CHROME_PATH) throw new Error('Set CHROME_PATH to the local Chrome executable.');
   const chromePath = resolve(process.env.CHROME_PATH);
   await access(chromePath, constants.X_OK);
   const base = new URL(process.env.BASE_URL ?? 'http://127.0.0.1:3007');
@@ -106,9 +107,10 @@ async function main() {
 
   const [{ default: lighthouse }, chromeLauncher] = await Promise.all([import('lighthouse'), import('chrome-launcher')]);
   const startedAt = new Date().toISOString();
-  const outputDir = fileURLToPath(new URL(`../../qa/lighthouse/${startedAt.replace(/[:.]/g, '-')}/`, import.meta.url));
+  const reportRoot = process.env.PORTFOLIO_QA_DIR || fileURLToPath(new URL('../../qa/', import.meta.url));
+  const outputDir = resolve(reportRoot, 'lighthouse', startedAt.replace(/[:.]/g, '-'));
   await mkdir(outputDir, { recursive: true });
-  const summary = { baseUrl: base.origin, startedAt, finishedAt: null, targets, runsPerPage, formFactor: 'mobile', throttlingMethod: 'simulate', passed: false, pages: [] };
+  const summary = { baseUrl: base.origin, platform: process.platform, architecture: process.arch, startedAt, finishedAt: null, targets, runsPerPage, formFactor: 'mobile', throttlingMethod: 'simulate', passed: false, pages: [] };
   let activeChrome;
   let closingChrome;
   let interrupted = false;
@@ -145,9 +147,8 @@ async function main() {
         console.log(`[${page.name}] run ${run}/${runsPerPage} · ${url}`);
         try {
           closingChrome = undefined;
-          // chrome-launcher translates paths to Windows syntax under WSL. The
-          // explicitly selected browser is Linux, so its final flag keeps the POSIX path.
-          activeChrome = await chromeLauncher.launch({ chromePath, userDataDir, chromeFlags: ['--headless', '--no-sandbox', '--disable-dev-shm-usage', `--user-data-dir=${userDataDir}`], handleSIGINT: false, logLevel: 'error', connectionPollInterval: 250, maxConnectionRetries: 80 });
+          // Keep the explicit POSIX profile path, including under WSL.
+          activeChrome = await chromeLauncher.launch({ chromePath, userDataDir, chromeFlags: ['--headless', '--disable-dev-shm-usage', `--user-data-dir=${userDataDir}`], handleSIGINT: false, logLevel: 'error', connectionPollInterval: 250, maxConnectionRetries: 80 });
           if (interrupted) throw new Error('Interrupted before the audit started.');
           const result = await withDeadline(lighthouse(url, { port: activeChrome.port, logLevel: 'error', output: ['json', 'html'], onlyCategories: categories, formFactor: 'mobile', throttlingMethod: 'simulate', disableStorageReset: false, locale: 'en-US' }));
           if (!result?.lhr || !Array.isArray(result.report) || result.report.length !== 2) throw new Error('Lighthouse did not return both JSON and HTML reports.');

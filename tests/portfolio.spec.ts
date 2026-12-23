@@ -2,6 +2,21 @@ import { test, expect } from "@playwright/test";
 import data from "../data/portfolio.json";
 for (const locale of ["en", "zh"] as const) {
   const home = locale === "en" ? "/" : "/zh";
+  test(`${locale}: the visible brand matches its name and art keeps the case heading order`, async ({ page }) => {
+    await page.goto((locale === "zh" ? "/zh" : "") + "/projects/llm-evaluation-playbook");
+    await expect(page.locator(".wordmark")).toHaveAccessibleName(/^ZP\. PERSONAL LAB/);
+    await expect(page.locator(".case-cover")).not.toHaveCount(0);
+    await expect(page.locator(".case-cover").getByRole("heading")).toHaveCount(0);
+    const levels = await page.locator("main :is(h1,h2,h3,h4,h5,h6)").evaluateAll((headings) =>
+      headings.map((heading) => Number(heading.tagName.slice(1))),
+    );
+    expect(levels[0]).toBe(1);
+    for (let i = 1; i < levels.length; i += 1) {
+      expect(levels[i]).toBeLessThanOrEqual(levels[i - 1] + 1);
+    }
+    await page.locator(".wordmark").click();
+    await expect(page).toHaveURL((url) => url.pathname === home);
+  });
   test(`${locale}: every case renders with canonical and paired language`, async ({
     request,
   }) => {

@@ -33,3 +33,19 @@ Keep the profile repository's English and Chinese READMEs consistent with the ca
 Publish a branch preview using the repository's existing Vercel integration, inspect it, and then merge the verified commit to `main`. Check the production domain, canonical URLs, sitemap, both language sharing images, and profile links after deployment. Preserve the previous production SHA as the rollback target; use a revert commit or Vercel rollback rather than rewriting Git history.
 
 The LaunchLens image is derived from the existing public screenshot at `https://raw.githubusercontent.com/Zhi-Chao-PAN/launchlens-ai/main/public/screenshots/launchlens-desktop.png`, resized to 1200 pixels and WebP encoded. It is a historical product screenshot, not a live view of a selected sample step.
+
+## Check the mobile performance budget
+
+Build first. Run the production server on loopback with
+`npm run start -- --hostname 127.0.0.1 --port 3007`. In a second terminal on
+macOS or Linux, point `CHROME_PATH` at the Chrome executable. For example, on macOS,
+
+```sh
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  PORTFOLIO_QA_DIR=../qa npm run test:performance
+```
+
+The audit uses a disposable browser profile on each pass. It records the
+platform, per-page reports and three-run medians under the report directory.
+Compare runs from similar machines and browser versions. The results describe
+simulated mobile loading for that build. They do not measure visitor traffic.

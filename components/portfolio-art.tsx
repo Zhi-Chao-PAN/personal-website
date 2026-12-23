@@ -48,7 +48,7 @@ export function PortfolioArt({
           <span className="eyebrow">
             01 / {zh ? "定义可判定的任务" : "MAKE THE TASK JUDGEABLE"}
           </span>
-          <h3>
+          <div className="evaluation-caption">
             {zh ? (
               "一个结论。\n一条可查的依据。"
             ) : (
@@ -57,7 +57,7 @@ export function PortfolioArt({
                 <br />A traceable reason.
               </>
             )}
-          </h3>
+          </div>
           <div className="rubric-line">
             <span>01</span>
             {zh ? "明确输入与交付物" : "Define the input and deliverable"}

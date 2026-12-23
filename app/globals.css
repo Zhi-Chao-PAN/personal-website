@@ -400,7 +400,9 @@ svg {
   color: #40553e;
   font-size: 9px;
 }
-.evaluation-sheet h3 {
+.evaluation-sheet .evaluation-caption {
+  font-weight: 500;
+  text-wrap: balance;
   font-size: clamp(25px, 3vw, 42px);
   letter-spacing: -0.05em;
   line-height: 1.07;
@@ -1048,7 +1050,7 @@ svg {
     margin-inline: auto;
     padding: 23px;
   }
-  .evaluation-sheet h3 {
+  .evaluation-sheet .evaluation-caption {
     font-size: 30px;
     margin-block: 16px 22px;
   }

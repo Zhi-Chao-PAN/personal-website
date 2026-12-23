@@ -42,7 +42,7 @@ export function PortfolioHeader({
         <Link
           href={home}
           className="wordmark"
-          aria-label={locale === "en" ? "ZhiChao Pan home" : "潘志超 首页"}
+          aria-label={locale === "en" ? "ZP. PERSONAL LAB · ZhiChao Pan home" : "ZP. PERSONAL LAB · 潘志超首页"}
         >
           ZP<span className="brand-dot">.</span>
           <span className="wordmark-caption">PERSONAL LAB</span>
